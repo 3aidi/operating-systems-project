@@ -9,8 +9,11 @@ else
     echo "Directory $MAIN_DIR created"
 fi
 
+
 mkdir -p "$MAIN_DIR/docs" "$MAIN_DIR/images" "$MAIN_DIR/data"
 echo "Subdirectories ready"
+
+
 # --- Create sample files ---
 echo "This is a notes file" > "$MAIN_DIR/docs/notes.txt"
 echo "Hello from report" > "$MAIN_DIR/docs/report.txt"
@@ -20,28 +23,43 @@ echo "Sample files created"
 
 # --- Copy, move, rename ---
 
-cp --update=none "$MAIN_DIR/docs/notes.txt" "$MAIN_DIR/data/notes_copy.txt"
-if [ $? -eq 0 ]; then
-    echo "File copied successfully"
+if [ -f "$MAIN_DIR/docs/notes.txt" ] && [ ! -f "$MAIN_DIR/data/notes_copy.txt" ]; then
+    cp "$MAIN_DIR/docs/notes.txt" "$MAIN_DIR/data/notes_copy.txt"
+    if [ $? -eq 0 ]; then
+        echo "File copied successfully"
+    else
+        echo "File copy failed"
+    fi
 else
-    echo "File copy failed"
+    echo "Copy skipped (source missing or destination exists)"
 fi
 
 
-mv -n "$MAIN_DIR/docs/report.txt" "$MAIN_DIR/data/report.txt"
-if [ $? -eq 0 ]; then
-    echo "File moved successfully"
+
+if [ -f "$MAIN_DIR/docs/report.txt" ] && [ ! -f "$MAIN_DIR/data/report.txt" ]; then
+    mv "$MAIN_DIR/docs/report.txt" "$MAIN_DIR/data/report.txt"
+    if [ $? -eq 0 ]; then
+        echo "File moved successfully"
+    else
+        echo "File move failed"
+    fi
 else
-    echo "File move failed"
+    echo "Move skipped (source missing or destination exists)"
 fi
 
 
-mv -n "$MAIN_DIR/images/logo.png" "$MAIN_DIR/images/company_logo.png"
-if [ $? -eq 0 ]; then
-    echo "File renamed successfully"
+
+if [ -f "$MAIN_DIR/images/logo.png" ] && [ ! -f "$MAIN_DIR/images/company_logo.png" ]; then
+    mv "$MAIN_DIR/images/logo.png" "$MAIN_DIR/images/company_logo.png"
+    if [ $? -eq 0 ]; then
+        echo "File renamed successfully"
+    else
+        echo "File rename failed"
+    fi
 else
-    echo "File rename failed"
+    echo "Rename skipped (source missing or destination exists)"
 fi
+
 
 
 # --- Show structure ---
