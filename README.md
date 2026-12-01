@@ -287,6 +287,50 @@ git log --oneline
 
 ---
 
+## 📸 Evidence
+
+> **Note:** These screenshots were captured in an online Linux terminal (WebVM, Debian in the browser), not in the team's Ubuntu virtual machine. Screenshots 03 and 04 should be re-run and replaced from the Ubuntu VM.
+
+### Subproject 1: Bash scripts
+
+| # | Script | Command | What it shows |
+|---|---|---|---|
+| 01 | Directory and file management | `bash 01_directory_management.sh` | Creates a directory tree, copies, moves, renames, and removes files. |
+| 02 | Searching and text processing | `bash 02_search_text_processing.sh` | Uses `find`, `grep`, `head`, `tail`, `sort`, `uniq`, and `wc`. |
+| 03 | Permissions and user/group | `bash 03_permissions_user_group.sh` | `chmod` and `id` steps run. The `sudo` steps fail because the online terminal has no `sudo`. |
+| 04 | System information report | `bash 04_system_information.sh` | System report. Some values (disk, memory, processes) are limited by the small online VM. |
+| 05 | Automated backup | `bash 05_backup_automation.sh` | Backup, failure on a missing folder, delete, and selective restore. |
+| 06 | Menu-driven script | `printf '9\n5\n0\n' \| bash 06_menu_driven.sh` | Invalid choice, runs the backup option, then exits. The command line is scrolled off in this capture. |
+
+![01](Evidence/evidence_01_directory_management.png)
+![02](Evidence/evidence_02_search_text_processing.png)
+![03](Evidence/evidence_03_permissions_user_group.png)
+![04](Evidence/evidence_04_system_information.png)
+![05](Evidence/evidence_05_backup_automation.png)
+![06](Evidence/evidence_06_menu_driven.png)
+
+### Subproject 2: Programs
+
+Input used: `Mahmoud`, `80`, `90`, `70`.
+
+| # | Program | Command |
+|---|---|---|
+| 07 | Python | `python3 main.py` |
+| 08 | C | `gcc main.c -o main_c && ./main_c` |
+| 09 | C++ | `g++ main.cpp -o main_cpp && ./main_cpp` |
+
+![07](Evidence/evidence_07_python_main_py.png)
+![08](Evidence/evidence_08_c_main_c.png)
+![09](Evidence/evidence_09_cpp_main_cpp.png)
+
+Java (`Main.java`) was not run: the online terminal has no JDK.
+
+### AI-use declaration
+
+> **TODO (team to complete):** declare any AI tool use here, as the assignment requires.
+
+---
+
 ## 📦 Deliverables
 
 The final submission will include:
