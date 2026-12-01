@@ -37,10 +37,10 @@ The project demonstrates practical use of Linux commands, Bash scripts, multiple
 
 ## 👥 Team Members
 
-| Role | Name | Student ID |
-|---|---|---|
-| Project Manager | Mahmoud Elaidi | 224101559 |
-| Developer | Ahmed Hatem | 224101514 |
+| Name | Student ID |
+| --- | --- |
+| Mahmoud Elaidi | 224101559 |
+| Ahmed Hatem | 224101514 |
 
 > **Course:** Operating Systems  
 > **Team Size:** 2 Students  
@@ -51,7 +51,7 @@ The project demonstrates practical use of Linux commands, Bash scripts, multiple
 ## 🛠️ Technologies and Tools
 
 | Category | Tools |
-|---|---|
+| --- | --- |
 | **Operating System** | <img src="https://img.shields.io/badge/Ubuntu-Linux-E95420?style=flat-square&logo=ubuntu&logoColor=white"/> |
 | **Shell Scripting** | <img src="https://img.shields.io/badge/Bash-Scripting-4EAA25?style=flat-square&logo=gnubash&logoColor=white"/> |
 | **Version Control** | <img src="https://img.shields.io/badge/Git-VCS-F05032?style=flat-square&logo=git&logoColor=white"/> |
@@ -113,7 +113,7 @@ This subproject demonstrates executing different programming languages from the 
 **Programming Languages:**
 
 | Language | Example Source File |
-|---|---|
+| --- | --- |
 | Python | `main.py` |
 | C | `main.c` |
 | C++ | `main.cpp` |
@@ -186,6 +186,7 @@ The project is developed and tested using Ubuntu Linux, either on a physical mac
 ```bash
 python3 main.py
 ```
+
 </details>
 
 <details>
@@ -195,6 +196,7 @@ python3 main.py
 gcc main.c -o main
 ./main
 ```
+
 </details>
 
 <details>
@@ -204,6 +206,7 @@ gcc main.c -o main
 g++ main.cpp -o main
 ./main
 ```
+
 </details>
 
 <details>
@@ -213,6 +216,7 @@ g++ main.cpp -o main
 javac Main.java
 java Main
 ```
+
 </details>
 
 <details>
@@ -221,6 +225,7 @@ java Main
 ```bash
 bash main.sh
 ```
+
 </details>
 
 ---
@@ -232,7 +237,7 @@ This repository follows a branch-based collaboration workflow.
 ### Branch Strategy
 
 | Branch | Purpose |
-|---|---|
+| --- | --- |
 | `main` | Main stable project branch |
 | `feature/...` | New functionality |
 | `fix/...` | Bug fixes |
@@ -283,51 +288,8 @@ git pull origin main
 # View commit history
 git log --oneline
 ```
+
 </details>
-
----
-
-## 📸 Evidence
-
-> **Note:** These screenshots were captured in an online Linux terminal (WebVM, Debian in the browser), not in the team's Ubuntu virtual machine. Screenshots 03 and 04 should be re-run and replaced from the Ubuntu VM.
-
-### Subproject 1: Bash scripts
-
-| # | Script | Command | What it shows |
-|---|---|---|---|
-| 01 | Directory and file management | `bash 01_directory_management.sh` | Creates a directory tree, copies, moves, renames, and removes files. |
-| 02 | Searching and text processing | `bash 02_search_text_processing.sh` | Uses `find`, `grep`, `head`, `tail`, `sort`, `uniq`, and `wc`. |
-| 03 | Permissions and user/group | `bash 03_permissions_user_group.sh` | `chmod` and `id` steps run. The `sudo` steps fail because the online terminal has no `sudo`. |
-| 04 | System information report | `bash 04_system_information.sh` | System report. Some values (disk, memory, processes) are limited by the small online VM. |
-| 05 | Automated backup | `bash 05_backup_automation.sh` | Backup, failure on a missing folder, delete, and selective restore. |
-| 06 | Menu-driven script | `printf '9\n5\n0\n' \| bash 06_menu_driven.sh` | Invalid choice, runs the backup option, then exits. The command line is scrolled off in this capture. |
-
-![01](Evidence/evidence_01_directory_management.png)
-![02](Evidence/evidence_02_search_text_processing.png)
-![03](Evidence/evidence_03_permissions_user_group.png)
-![04](Evidence/evidence_04_system_information.png)
-![05](Evidence/evidence_05_backup_automation.png)
-![06](Evidence/evidence_06_menu_driven.png)
-
-### Subproject 2: Programs
-
-Input used: `Mahmoud`, `80`, `90`, `70`.
-
-| # | Program | Command |
-|---|---|---|
-| 07 | Python | `python3 main.py` |
-| 08 | C | `gcc main.c -o main_c && ./main_c` |
-| 09 | C++ | `g++ main.cpp -o main_cpp && ./main_cpp` |
-
-![07](Evidence/evidence_07_python_main_py.png)
-![08](Evidence/evidence_08_c_main_c.png)
-![09](Evidence/evidence_09_cpp_main_cpp.png)
-
-Java (`Main.java`) was not run: the online terminal has no JDK.
-
-### AI-use declaration
-
-> **TODO (team to complete):** declare any AI tool use here, as the assignment requires.
 
 ---
 
