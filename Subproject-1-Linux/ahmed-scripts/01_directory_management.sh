@@ -1,77 +1,154 @@
+
 #!/bin/bash
 
-MAIN_DIR="project_files"
+# Section 4.1: Directory and File Management
 
-if [ -d "$MAIN_DIR" ]; then
-    echo "Directory $MAIN_DIR already exists"
+PROJECT_DIR="$HOME/lab_project"
+
+echo "===================================="
+echo "   DIRECTORY AND FILE MANAGEMENT"
+echo "===================================="
+
+# 1. Create the main directory and subdirectories
+
+mkdir -p "$PROJECT_DIR"/{docs,src,data,backup}
+
+echo "Directories created or already exist."
+
+
+# 2. Move to the project directory
+
+cd "$PROJECT_DIR" || exit 1
+
+echo
+echo "Current working directory:"
+pwd
+
+
+# 3. Create sample files
+
+echo
+echo "Creating sample files..."
+
+if [ ! -f "docs/notes.txt" ]; then
+    cat > docs/notes.txt << 'EOF'
+Linux is an operating system.
+Bash is used for automation.
+Linux supports many commands.
+EOF
+    echo "notes.txt created."
 else
-    mkdir "$MAIN_DIR"
-    echo "Directory $MAIN_DIR created"
+    echo "notes.txt already exists."
 fi
 
 
-mkdir -p "$MAIN_DIR/docs" "$MAIN_DIR/images" "$MAIN_DIR/data"
-echo "Subdirectories ready"
-
-
-# --- Create sample files ---
-echo "This is a notes file" > "$MAIN_DIR/docs/notes.txt"
-echo "Hello from report" > "$MAIN_DIR/docs/report.txt"
-echo "id,name" > "$MAIN_DIR/data/students.csv"
-touch "$MAIN_DIR/images/logo.png"
-echo "Sample files created"
-
-# --- Copy, move, rename ---
-
-if [ -f "$MAIN_DIR/docs/notes.txt" ] && [ ! -f "$MAIN_DIR/data/notes_copy.txt" ]; then
-    cp "$MAIN_DIR/docs/notes.txt" "$MAIN_DIR/data/notes_copy.txt"
-    if [ $? -eq 0 ]; then
-        echo "File copied successfully"
-    else
-        echo "File copy failed"
-    fi
+if [ ! -f "docs/readme.txt" ]; then
+    echo "Welcome to the Linux project." > docs/readme.txt
+    echo "readme.txt created."
 else
-    echo "Copy skipped (source missing or destination exists)"
+    echo "readme.txt already exists."
 fi
 
 
+if [ ! -f "src/program.c" ]; then
+    cat > src/program.c << 'EOF'
+#include <stdio.h>
 
-if [ -f "$MAIN_DIR/docs/report.txt" ] && [ ! -f "$MAIN_DIR/data/report.txt" ]; then
-    mv "$MAIN_DIR/docs/report.txt" "$MAIN_DIR/data/report.txt"
-    if [ $? -eq 0 ]; then
-        echo "File moved successfully"
-    else
-        echo "File move failed"
-    fi
+int main() {
+    printf("Hello Linux\n");
+    return 0;
+}
+EOF
+    echo "program.c created."
 else
-    echo "Move skipped (source missing or destination exists)"
+    echo "program.c already exists."
 fi
 
 
+# 4. Copy files using absolute and relative paths
 
-if [ -f "$MAIN_DIR/images/logo.png" ] && [ ! -f "$MAIN_DIR/images/company_logo.png" ]; then
-    mv "$MAIN_DIR/images/logo.png" "$MAIN_DIR/images/company_logo.png"
-    if [ $? -eq 0 ]; then
-        echo "File renamed successfully"
-    else
-        echo "File rename failed"
-    fi
+echo
+echo "Copying files..."
+
+# Absolute path
+
+if [ -f "$PROJECT_DIR/docs/notes.txt" ] && [ ! -f "$PROJECT_DIR/backup/notes_copy.txt" ]; then
+    cp "$PROJECT_DIR/docs/notes.txt" "$PROJECT_DIR/backup/notes_copy.txt"
+    echo "File copied using absolute paths."
 else
-    echo "Rename skipped (source missing or destination exists)"
+    echo "Absolute copy skipped."
+fi
+
+# Relative path
+
+if [ -f "docs/readme.txt" ] && [ ! -f "backup/readme_copy.txt" ]; then
+    cp "docs/readme.txt" "backup/readme_copy.txt"
+    echo "File copied using relative paths."
+else
+    echo "Relative copy skipped."
 fi
 
 
+# 5. Move a file
 
-# --- Show structure ---
-echo "Current structure:"
-ls -R "$MAIN_DIR"
+echo
+echo "Moving a file..."
 
-# --- Remove test file ---
-rm -i "$MAIN_DIR/data/notes_copy.txt"
-echo "Test file removal step finished"
+if [ -f "docs/readme.txt" ] && [ ! -f "data/readme.txt" ]; then
+    mv "docs/readme.txt" "data/readme.txt"
+    echo "File moved successfully."
+else
+    echo "Move skipped."
+fi
 
 
-# --- Absolute vs Relative path ---
-echo "Relative path: $MAIN_DIR/docs/notes.txt"
-echo "Absolute path: $(realpath "$MAIN_DIR/docs/notes.txt")"
-cat "$MAIN_DIR/docs/notes.txt"
+# 6. Rename a file
+
+echo
+echo "Renaming a file..."
+
+if [ -f "docs/notes.txt" ] && [ ! -f "docs/notes_renamed.txt" ]; then
+    mv "docs/notes.txt" "docs/notes_renamed.txt"
+    echo "File renamed successfully."
+else
+    echo "Rename skipped."
+fi
+
+
+# 7. Display directory structure
+
+echo
+echo "Directory structure:"
+
+if command -v tree > /dev/null 2>&1; then
+    tree "$PROJECT_DIR"
+else
+    ls -R "$PROJECT_DIR"
+fi
+
+
+# 8. Remove designated test files
+
+echo
+echo "Removing test files..."
+
+if [ -f "backup/notes_copy.txt" ]; then
+    rm "backup/notes_copy.txt"
+    echo "Test file notes_copy.txt removed successfully."
+else
+    echo "Test file not found."
+fi
+
+echo "Test file removal completed."
+
+
+# 9. Display final directory structure
+
+echo
+echo "Final directory structure:"
+
+ls -R "$PROJECT_DIR"
+
+echo
+echo "Directory management completed!"
+
