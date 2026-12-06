@@ -131,11 +131,14 @@ fi
 echo
 echo "Removing test files..."
 
-touch data/test{1,2}.tmp
-rm -f data/test{1,2}.tmp
+if [ -f "backup/notes_copy.txt" ]; then
+    rm "backup/notes_copy.txt"
+    echo "Test file notes_copy.txt removed successfully."
+else
+    echo "Test file not found."
+fi
 
-echo "Test files removed."
-
+echo "Test file removal completed."
 
 # 9. Display final directory structure
 
