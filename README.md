@@ -37,10 +37,10 @@ The project demonstrates practical use of Linux commands, Bash scripts, multiple
 
 ## 👥 Team Members
 
-| Role | Name | Student ID |
-|---|---|---|
-| Project Manager | Mahmoud Elaidi | 224101559 |
-| Developer | Ahmed Hatem | 224101514 |
+| Name | Student ID |
+| --- | --- |
+| Mahmoud Elaidi | 224101559 |
+| Ahmed Hatem | 224101514 |
 
 > **Course:** Operating Systems  
 > **Team Size:** 2 Students  
@@ -51,7 +51,7 @@ The project demonstrates practical use of Linux commands, Bash scripts, multiple
 ## 🛠️ Technologies and Tools
 
 | Category | Tools |
-|---|---|
+| --- | --- |
 | **Operating System** | <img src="https://img.shields.io/badge/Ubuntu-Linux-E95420?style=flat-square&logo=ubuntu&logoColor=white"/> |
 | **Shell Scripting** | <img src="https://img.shields.io/badge/Bash-Scripting-4EAA25?style=flat-square&logo=gnubash&logoColor=white"/> |
 | **Version Control** | <img src="https://img.shields.io/badge/Git-VCS-F05032?style=flat-square&logo=git&logoColor=white"/> |
@@ -113,7 +113,7 @@ This subproject demonstrates executing different programming languages from the 
 **Programming Languages:**
 
 | Language | Example Source File |
-|---|---|
+| --- | --- |
 | Python | `main.py` |
 | C | `main.c` |
 | C++ | `main.cpp` |
@@ -186,6 +186,7 @@ The project is developed and tested using Ubuntu Linux, either on a physical mac
 ```bash
 python3 main.py
 ```
+
 </details>
 
 <details>
@@ -195,6 +196,7 @@ python3 main.py
 gcc main.c -o main
 ./main
 ```
+
 </details>
 
 <details>
@@ -204,6 +206,7 @@ gcc main.c -o main
 g++ main.cpp -o main
 ./main
 ```
+
 </details>
 
 <details>
@@ -213,6 +216,7 @@ g++ main.cpp -o main
 javac Main.java
 java Main
 ```
+
 </details>
 
 <details>
@@ -221,6 +225,7 @@ java Main
 ```bash
 bash main.sh
 ```
+
 </details>
 
 ---
@@ -232,7 +237,7 @@ This repository follows a branch-based collaboration workflow.
 ### Branch Strategy
 
 | Branch | Purpose |
-|---|---|
+| --- | --- |
 | `main` | Main stable project branch |
 | `feature/...` | New functionality |
 | `fix/...` | Bug fixes |
@@ -283,6 +288,7 @@ git pull origin main
 # View commit history
 git log --oneline
 ```
+
 </details>
 
 ---
