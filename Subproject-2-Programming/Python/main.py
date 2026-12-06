@@ -1,3 +1,4 @@
+# Student average calculator (Python version)
 name = input("Enter student name: ")
 
 mark1 = float(input("Enter mark 1: "))

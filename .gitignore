@@ -25,3 +25,9 @@ desktop.ini
 # Temporary files
 *.tmp
 *.log
+
+
+# Compiled programs (Subproject 2)
+Subproject-2-Programming/ahmed-programs/c/main
+Subproject-2-Programming/ahmed-programs/cpp/main
+

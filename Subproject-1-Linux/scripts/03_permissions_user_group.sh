@@ -38,6 +38,18 @@ ls -l permissions_test/notes.txt permissions_test/run.sh >> reports/permissions_
 ls -ld permissions_test/test_dir >> reports/permissions_report.txt 2>&1
 
 
+# 2.1 Meaning of permissions (owner, group, others)
+
+echo "--- Meaning of permissions ---" >> reports/permissions_report.txt
+cat >> reports/permissions_report.txt << 'EOF'
+Permissions are shown as 3 groups of 3 letters: owner, group, others.
+r (4) = read    : file -> read content      | directory -> list its files
+w (2) = write   : file -> modify content    | directory -> add/delete files
+x (1) = execute : file -> run it as program | directory -> enter it (cd)
+Example: -rw-r--r-- = owner can read/write, group and others can only read.
+EOF
+
+
 # 3. chmod with numbers
 
 echo "--- notes.txt: only the owner can read and write ---" >> reports/permissions_report.txt
