@@ -1,29 +1,11 @@
 #!/bin/bash
 
+# Section 4.6: Menu Controller
+
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-SCRIPT_01="$SCRIPT_DIR/01_directory_management.sh"
-SCRIPT_02="$SCRIPT_DIR/02_search_text_processing.sh"
-SCRIPT_03="$SCRIPT_DIR/03_permissions_user_group.sh"
-SCRIPT_04="$SCRIPT_DIR/04_system_information.sh"
-SCRIPT_05="$SCRIPT_DIR/05_backup_automation.sh"
 
-# stores all scripts and their labels
-
-SCRIPTS=("$SCRIPT_01" "$SCRIPT_02" "$SCRIPT_03" "$SCRIPT_04" "$SCRIPT_05")
-
-LABELS=(
-    "Directory and File Management"
-    "Searching and Text Processing"
-    "Permissions and User/Group Management"
-    "System Information Report"
-    "Automated Backup"
-)
-
-
-# ==================== Functions ====================
-
-print_banner() {
-    echo
+# Display the menu
+print_menu() {
     echo "===================================="
     echo "       LINUX ADMINISTRATION MENU"
     echo "===================================="
@@ -36,91 +18,39 @@ print_banner() {
     echo "===================================="
 }
 
-
-# run_script — Executes a single script by its menu number
-
+# Run the selected script using a positional argument
 run_script() {
-    local CHOICE="$1"
+    SCRIPT="$SCRIPT_DIR/$1"
 
-    local INDEX=$(( CHOICE - 1 ))
-    local TARGET="${SCRIPTS[$INDEX]}"
-    local LABEL="${LABELS[$INDEX]}"
-
-    echo
-    echo "------------------------------------"
-    echo "  Running: $LABEL"
-    echo "------------------------------------"
-
-    # Check that the script file exists
-
-    if [ ! -f "$TARGET" ]; then
-        echo "ERROR: Script not found — $TARGET"
-        echo "Cannot run this option. Please verify the script files."
-        return 1
-    fi
-
-    # Execute the script and check the exit status
-
-    echo
-    if bash "$TARGET"; then
-        echo
-        echo "SUCCESS: $LABEL completed."
+    if [ -f "$SCRIPT" ]; then
+        if bash "$SCRIPT"; then
+            echo "SUCCESS: Script completed."
+        else
+            echo "FAILED: Script returned an error."
+        fi
     else
-        local STATUS=$?
-        echo
-        echo "FAILED: $LABEL (exit status: $STATUS)."
-        return "$STATUS"
+        echo "ERROR: Script not found."
     fi
 }
 
-
-# ==================== Banner ====================
-
-echo "===================================="
-echo "   SECTION 4.6 — MENU CONTROLLER"
-echo "===================================="
-
-
-# ==================== Main Menu Loop ====================
-
+# Main menu loop
 while true
 do
-    # Display the menu
-
-    print_banner
-
-    # Read the user's choice
-
-    read -r -p "Enter your choice: " CHOICE || break
-
-    # Handle the selection
+    print_menu
+    read -r -p "Enter your choice: " CHOICE
 
     case "$CHOICE" in
-        1)
-            run_script 1
-            ;;
-        2)
-            run_script 2
-            ;;
-        3)
-            run_script 3
-            ;;
-        4)
-            run_script 4
-            ;;
-        5)
-            run_script 5
-            ;;
+        1) run_script "01_directory_management.sh" ;;
+        2) run_script "02_search_text_processing.sh" ;;
+        3) run_script "03_permissions_user_group.sh" ;;
+        4) run_script "04_system_information.sh" ;;
+        5) run_script "05_backup_automation.sh" ;;
         0)
-            echo
-            echo "Exiting the program. Goodbye!"
+            echo "Goodbye!"
             break
             ;;
         *)
-            echo
-            echo "ERROR: Invalid choice '$CHOICE'. Please enter a number from 0 to 5."
+            echo "Invalid choice. Enter a number from 0 to 5."
             ;;
     esac
 done
-
-echo "Program finished."

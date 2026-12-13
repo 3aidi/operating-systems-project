@@ -12,7 +12,7 @@ echo "Student: $name"
 echo "Marks: $mark1 $mark2 $mark3"
 echo "Average: $average"
 
-if (( $(echo "$average >= 50" | bc -l) )); then
+if (( $(echo "$average >= 50" | bc) )); then
     echo "Result: PASS"
 else
     echo "Result: FAIL"

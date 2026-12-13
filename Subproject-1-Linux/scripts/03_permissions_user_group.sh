@@ -22,12 +22,8 @@ EOF
 echo "The script is running!"
 EOF
 
-[ -f permissions_test/test_dir/inside.txt ] || cat > permissions_test/test_dir/inside.txt << 'EOF'
-A file inside the test directory.
-EOF
-
 # Start from a known state
-chmod 644 permissions_test/notes.txt permissions_test/run.sh permissions_test/test_dir/inside.txt
+chmod 644 permissions_test/notes.txt permissions_test/run.sh
 chmod 755 permissions_test/test_dir
 
 
@@ -67,31 +63,21 @@ ls -ld permissions_test/test_dir >> reports/permissions_report.txt 2>&1
 
 # 4. chmod with letters
 
-echo "--- Run run.sh without execute permission ---" >> reports/permissions_report.txt
-if [ -x permissions_test/run.sh ]; then
-    ./permissions_test/run.sh >> reports/permissions_report.txt 2>&1
-else
-    echo "run.sh has no execute permission." >> reports/permissions_report.txt
-fi
+echo "--- Run without execute permission ---" >> reports/permissions_report.txt
+./permissions_test/run.sh >> reports/permissions_report.txt 2>&1
 
-echo "--- Give the owner execute permission on run.sh ---" >> reports/permissions_report.txt
-chmod u+x permissions_test/run.sh >> reports/permissions_report.txt 2>&1
-ls -l permissions_test/run.sh >> reports/permissions_report.txt 2>&1
+echo "--- Give owner execute permission and run ---" >> reports/permissions_report.txt
+chmod u+x permissions_test/run.sh
+ls -l permissions_test/run.sh >> reports/permissions_report.txt
+./permissions_test/run.sh >> reports/permissions_report.txt 2>&1
 
-echo "--- Run run.sh with execute permission ---" >> reports/permissions_report.txt
-if [ -x permissions_test/run.sh ]; then
-    ./permissions_test/run.sh >> reports/permissions_report.txt 2>&1
-else
-    echo "run.sh has no execute permission." >> reports/permissions_report.txt
-fi
+echo "--- Give group write permission ---" >> reports/permissions_report.txt
+chmod g+w permissions_test/notes.txt
+ls -l permissions_test/notes.txt >> reports/permissions_report.txt
 
-echo "--- Give the group write permission on notes.txt ---" >> reports/permissions_report.txt
-chmod g+w permissions_test/notes.txt >> reports/permissions_report.txt 2>&1
-ls -l permissions_test/notes.txt >> reports/permissions_report.txt 2>&1
-
-echo "--- Remove read permission for others on notes.txt ---" >> reports/permissions_report.txt
-chmod o-r permissions_test/notes.txt >> reports/permissions_report.txt 2>&1
-ls -l permissions_test/notes.txt >> reports/permissions_report.txt 2>&1
+echo "--- Remove others read permission ---" >> reports/permissions_report.txt
+chmod o-r permissions_test/notes.txt
+ls -l permissions_test/notes.txt >> reports/permissions_report.txt
 
 
 # 5. User and group information
@@ -109,27 +95,23 @@ echo "--- Owner and group of the test files ---" >> reports/permissions_report.t
 ls -l permissions_test >> reports/permissions_report.txt 2>&1
 
 
-# 6. User and group administration (needs sudo)
+# 6. User and group administration
 
-echo "--- Create a group and a user ---" >> reports/permissions_report.txt
-sudo groupadd labtestgroup >> reports/permissions_report.txt 2>&1
-sudo useradd -M -s /bin/false labtestuser >> reports/permissions_report.txt 2>&1
+echo "--- Create group and user ---" >> reports/permissions_report.txt
+sudo groupadd labtestgroup
+sudo useradd -M -s /bin/false labtestuser
+sudo usermod -aG labtestgroup labtestuser
+id labtestuser >> reports/permissions_report.txt
 
-echo "--- Add the user to the group ---" >> reports/permissions_report.txt
-sudo usermod -aG labtestgroup labtestuser >> reports/permissions_report.txt 2>&1
-id labtestuser >> reports/permissions_report.txt 2>&1
+echo "--- Change file owner and group ---" >> reports/permissions_report.txt
+touch permissions_test/owner_test.txt
+sudo chown labtestuser:labtestgroup permissions_test/owner_test.txt
+ls -l permissions_test/owner_test.txt >> reports/permissions_report.txt
 
-echo "--- Change the group and owner of a file ---" >> reports/permissions_report.txt
-touch permissions_test/owner_test.txt >> reports/permissions_report.txt 2>&1
-sudo chgrp labtestgroup permissions_test/owner_test.txt >> reports/permissions_report.txt 2>&1
-sudo chown labtestuser permissions_test/owner_test.txt >> reports/permissions_report.txt 2>&1
-ls -l permissions_test/owner_test.txt >> reports/permissions_report.txt 2>&1
-
-echo "--- Delete the test file, user and group ---" >> reports/permissions_report.txt
-rm permissions_test/owner_test.txt >> reports/permissions_report.txt 2>&1
-sudo userdel labtestuser >> reports/permissions_report.txt 2>&1
-sudo groupdel labtestgroup >> reports/permissions_report.txt 2>&1
-
+echo "--- Delete test file, user and group ---" >> reports/permissions_report.txt
+rm permissions_test/owner_test.txt
+sudo userdel labtestuser
+sudo groupdel labtestgroup
 
 # 7. Show the report
 
