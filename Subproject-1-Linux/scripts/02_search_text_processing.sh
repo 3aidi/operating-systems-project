@@ -59,8 +59,8 @@ EOF
 echo "--- Files ending with .txt ---" > reports/report.txt
 find docs src data logs -name "*.txt" >> reports/report.txt
 
-echo "--- Files ending with .c ---" >> reports/report.txt
-find docs src data logs -name "*.c" >> reports/report.txt
+echo "--- File named app.log ---" >> reports/report.txt
+find docs src data logs -name "app.log" >> reports/report.txt
 
 # 3. grep (search for a word) - case-insensitive with -i
 
@@ -90,7 +90,6 @@ TXT_FILES=$(find docs src data logs -name "*.txt" | wc -l)
 C_FILES=$(find docs src data logs -name "*.c" | wc -l)
 ERROR_LINES=$(grep -ci "ERROR" logs/app.log)
 WARNING_LINES=$(grep -ci "WARNING" logs/app.log)
-TODO_FILES=$(grep -rli "TODO" docs src | wc -l)
 
 # No quotes around EOF here, so $TXT_FILES and the others are replaced by their values
 cat >> reports/report.txt << EOF
@@ -99,13 +98,8 @@ Number of .txt files      : $TXT_FILES
 Number of .c files        : $C_FILES
 Number of ERROR lines     : $ERROR_LINES
 Number of WARNING lines   : $WARNING_LINES
-Number of files with TODO : $TODO_FILES
 EOF
 
-# 6. Save selected output in another report file
-
-grep -i "ERROR" logs/app.log > reports/errors.txt
-
-# 7. Show the report
+# 6. Show the report
 
 cat reports/report.txt

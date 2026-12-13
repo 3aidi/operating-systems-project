@@ -114,19 +114,7 @@ else
 fi
 
 
-# 7. Display directory structure
-
-echo
-echo "Directory structure:"
-
-if command -v tree > /dev/null 2>&1; then
-    tree "$PROJECT_DIR"
-else
-    ls -R "$PROJECT_DIR"
-fi
-
-
-# 8. Remove designated test files
+# 7. Remove designated test files
 
 echo
 echo "Removing test files..."
@@ -138,9 +126,8 @@ else
     echo "Test file not found."
 fi
 
-echo "Test file removal completed."
 
-# 9. Display final directory structure
+# 8. Display final directory structure
 
 echo
 echo "Final directory structure:"

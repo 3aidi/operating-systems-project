@@ -1,0 +1,515 @@
+================================================================================
+GIT COMMIT GRAPH (git log --all --graph --decorate --oneline)
+================================================================================
+*   c48c3c8 (HEAD -> main, origin/main, origin/HEAD) Merge pull request #8 from 3aidi/3aidi-patch-1
+|\  
+| * 07c61c0 (origin/3aidi-patch-1) Remove Git commands and deliverables from README
+|/  
+* 9dc92ee Add Subproject 2 sections 5.1 to 5.4, Bash example, and script updates (#7)
+| * dddeb0a (origin/ahmed) Remove ahmed-programs: keep Subproject 2 examples in main structure
+| * 389f5ef Add Bash example and header comment to Python example in Subproject 2 structure
+| * 12cb128 Update 4.3 script: add explanation of read/write/execute permissions
+| * de37c9f Update 4.2 script: use case-insensitive grep (-i)
+| * b3068e0 Update 4.1 script: check file exists before removing
+| * 3a897af Remove ahmed-scripts: keep Subproject 1 scripts in scripts/
+| *   4b75359 Merge main into ahmed
+| |\  
+| |/  
+|/|   
+* |   e151e78 Merge pull request #5 from 3aidi/aidi
+|\ \  
+| * | 4ae3b9d (origin/aidi) docs: format markdown tables in README
+| * |   6613009 Merge branch 'aidi' of https://github.com/3aidi/operating-systems-project into aidi
+| |\ \  
+| | * | 1992a75 docs: add final report PDF
+| * | | 90c2a77 Edit and format final  README
+* | | |   378c94d Merge pull request #4 from 3aidi/aidi
+|\ \ \ \  
+| | |/ /  
+| |/| |   
+| * | | ff70ba8 docs: add execution evidence screenshots and README evidence section
+| |/ /  
+| * | f3c44dd Add programming examples in Python, C, C++, Java, and Bash
+| * | 92e5194 feat: add menu-driven script for Linux administration tasks
+| | * 2eaf390 Add Subproject 2 section 5.4: GitHub remote, push, pull report
+| | * 2620b3f Add Subproject 2 section 5.3: track and review changes report
+| | * 7686e42 Add header comment to Python program
+| | * 5e12c6a Add Subproject 2 section 5.2: Git configuration and local repository report
+| | * 4e48c9f Add Subproject 2 section 5.1: programs in Python, C, C++, Java, Bash and report
+| | * 1712f79 Add 4.6 menu-driven script
+| | * 7c8b825 Add 4.3 permissions and user/group management script
+| | * 4c8b5bb Remove duplicate 4.2 script (02_search_text_processing.sh)
+| | * 2d7ebd8 Fix 4.2 script: add missing content
+| | * 6581beb Add 4.2 searching and text processing script (case-insensitive grep)
+| | * 241c911 Add 4.1 directory and file management script
+| | * 66f84f0 feat: add automated backup script (4.5)
+| | * d093e00 feat: add system information report script (4.4)
+| | * f479946 feat: add permissions and user/group management script (4.3)
+| | * 07063a4 feat: make search script self-contained and save head/tail/uniq output to report
+| | * 62bab7c feat: add search and text processing script (Ahmed)
+| | * df0fd64 feat: add exit status checks and skip logic to directory script
+| | * b82df81 feat: add directory and file management script (Ahmed)
+| |/  
+|/|   
+* | d85724b Merge pull request #3 from 3aidi/aidi
+|\| 
+| * 97a1654 feat: Add permissions, system information, and backup automation scripts
+* | 3846982 Merge pull request #2 from 3aidi/aidi
+|\| 
+| * 71f4e8a feat: add search and text processing script
+* | 4fd3aed Merge pull request #1 from 3aidi/aidi
+|\| 
+| * 0c4c064 feat: add directory and file management automation script
+|/  
+* b7b48b3 Initialize project structure
+* 42768d2 Add initial README for Operating Systems project
+
+================================================================================
+DETAILED COMMIT HISTORY (git log --all --decorate --stat)
+================================================================================
+commit c48c3c83aaacc6e7ed2035b1e58878803daa854a (HEAD -> main, origin/main, origin/HEAD)
+Merge: 9dc92ee 07c61c0
+Author: ‪Mahmoud  Elaidi‬‏ <elaidimoney@gmail.com>
+Date:   Sat Dec 12 21:57:59 2026 +0200
+
+    Merge pull request #8 from 3aidi/3aidi-patch-1
+    
+    Remove Git commands and deliverables from README
+
+commit 07c61c00f62e9d502d253fe9396797a1c5d9c7cb (origin/3aidi-patch-1)
+Author: ‪Mahmoud  Elaidi‬‏ <elaidimoney@gmail.com>
+Date:   Sat Dec 12 21:57:39 2026 +0200
+
+    Remove Git commands and deliverables from README
+    
+    Removed common Git commands section and deliverables details from the README.
+
+ README.md | 73 ---------------------------------------------------------------
+ 1 file changed, 73 deletions(-)
+
+commit 9dc92ee55369140ec6dc7be8e2631bb3ae98658e
+Author: Ahmed Hatem <ahmedhatemelsandfawy36@gmail.com>
+Date:   Sun Dec 6 21:24:32 2026 +0200
+
+    Add Subproject 2 sections 5.1 to 5.4, Bash example, and script updates (#7)
+
+ .gitignore                                         |  6 +++++
+ .../scripts/01_directory_management.sh             | 13 ++++++----
+ .../scripts/02_search_text_processing.sh           | 28 +++++++++-------------
+ .../scripts/03_permissions_user_group.sh           | 14 ++++++++++-
+ Subproject-2-Programming/Bash/script.sh            | 19 +++++++++++++++
+ Subproject-2-Programming/Python/main.py            |  1 +
+ Subproject-2-Programming/report-5.1.md             | 21 ++++++++++++++++
+ Subproject-2-Programming/report-5.2.md             | 26 ++++++++++++++++++++
+ Subproject-2-Programming/report-5.3.md             | 18 ++++++++++++++
+ Subproject-2-Programming/report-5.4.md             | 25 +++++++++++++++++++
+ 10 files changed, 148 insertions(+), 23 deletions(-)
+
+commit dddeb0a1881b9a9fd3c9a997c9ce37c92bdebf4f (origin/ahmed)
+Author: Ahmed Hatem <ahmedhatemelsandfawy36@gmail.com>
+Date:   Sun Dec 6 18:39:49 2026 +0200
+
+    Remove ahmed-programs: keep Subproject 2 examples in main structure
+
+ .../ahmed-programs/bash/script.sh                  | 19 ------------
+ Subproject-2-Programming/ahmed-programs/c/main.c   | 31 --------------------
+ .../ahmed-programs/cpp/main.cpp                    | 34 ----------------------
+ .../ahmed-programs/java/Main.java                  | 33 ---------------------
+ .../ahmed-programs/python/main.py                  | 19 ------------
+ 5 files changed, 136 deletions(-)
+
+commit 389f5ef93d1d008c80b40cb9d6768ea8d7b16ff9
+Author: Ahmed Hatem <ahmedhatemelsandfawy36@gmail.com>
+Date:   Sun Dec 6 18:39:38 2026 +0200
+
+    Add Bash example and header comment to Python example in Subproject 2 structure
+
+ Subproject-2-Programming/Bash/script.sh | 19 +++++++++++++++++++
+ Subproject-2-Programming/Python/main.py |  1 +
+ 2 files changed, 20 insertions(+)
+
+commit 12cb128a334d9c5398af3cdf1961d2154516f692
+Author: Ahmed Hatem <ahmedhatemelsandfawy36@gmail.com>
+Date:   Sun Dec 6 18:28:39 2026 +0200
+
+    Update 4.3 script: add explanation of read/write/execute permissions
+
+ Subproject-1-Linux/scripts/03_permissions_user_group.sh | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
+
+commit de37c9f3dfdbfc76282e908fe2467f9ffd518f57
+Author: Ahmed Hatem <ahmedhatemelsandfawy36@gmail.com>
+Date:   Sun Dec 6 18:26:48 2026 +0200
+
+    Update 4.2 script: use case-insensitive grep (-i)
+
+ .../scripts/02_search_text_processing.sh           | 28 +++++++++-------------
+ 1 file changed, 11 insertions(+), 17 deletions(-)
+
+commit b3068e011d91d9edfb5a6cd321657afbf0658b3c
+Author: Ahmed Hatem <ahmedhatemelsandfawy36@gmail.com>
+Date:   Sun Dec 6 18:22:30 2026 +0200
+
+    Update 4.1 script: check file exists before removing
+
+ Subproject-1-Linux/scripts/01_directory_management.sh | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+commit 3a897af988a53769ac49c16f9b283987bec913aa
+Author: Ahmed Hatem <ahmedhatemelsandfawy36@gmail.com>
+Date:   Sun Dec 6 18:16:07 2026 +0200
+
+    Remove ahmed-scripts: keep Subproject 1 scripts in scripts/
+
+ .../ahmed-scripts/01_directory_management.sh       | 154 ---------------------
+ .../ahmed-scripts/02_searching_text.sh             | 111 ---------------
+ .../ahmed-scripts/03_permissions_users.sh          | 136 ------------------
+ Subproject-1-Linux/ahmed-scripts/04_system_info.sh |  64 ---------
+ Subproject-1-Linux/ahmed-scripts/05_backup.sh      | 103 --------------
+ Subproject-1-Linux/ahmed-scripts/06_menu_driven.sh | 126 -----------------
+ 6 files changed, 694 deletions(-)
+
+commit 4b75359cd134f0fe531351bec4535df369dcda79
+Merge: 2eaf390 e151e78
+Author: Ahmed Hatem <ahmedhatemelsandfawy36@gmail.com>
+Date:   Sun Dec 6 18:02:52 2026 +0200
+
+    Merge main into ahmed
+
+commit 2eaf39004fcf4e882db2c53777b85a5be9f53dad
+Author: Ahmed Hatem <ahmedhatemelsandfawy36@gmail.com>
+Date:   Thu Dec 3 02:13:59 2026 +0200
+
+    Add Subproject 2 section 5.4: GitHub remote, push, pull report
+
+ Subproject-2-Programming/report-5.4.md | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
+
+commit 2620b3f2684f3dd6109338d66176a172a26809e0
+Author: Ahmed Hatem <ahmedhatemelsandfawy36@gmail.com>
+Date:   Thu Dec 3 02:03:54 2026 +0200
+
+    Add Subproject 2 section 5.3: track and review changes report
+
+ Subproject-2-Programming/report-5.3.md | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+commit 7686e42a5735cbc098320fce700f26b85df72787
+Author: Ahmed Hatem <ahmedhatemelsandfawy36@gmail.com>
+Date:   Thu Dec 3 02:00:48 2026 +0200
+
+    Add header comment to Python program
+
+ Subproject-2-Programming/ahmed-programs/python/main.py | 1 +
+ 1 file changed, 1 insertion(+)
+
+commit 5e12c6a43a831910fdf047f8d6059a18097f3a73
+Author: Ahmed Hatem <ahmedhatemelsandfawy36@gmail.com>
+Date:   Thu Dec 3 01:57:54 2026 +0200
+
+    Add Subproject 2 section 5.2: Git configuration and local repository report
+
+ Subproject-2-Programming/report-5.2.md | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+
+commit 4e48c9f32eab9a3d52a2f207179f14a2df401afc
+Author: Ahmed Hatem <ahmedhatemelsandfawy36@gmail.com>
+Date:   Thu Dec 3 01:46:03 2026 +0200
+
+    Add Subproject 2 section 5.1: programs in Python, C, C++, Java, Bash and report
+
+ .gitignore                                         |  6 ++++
+ .../ahmed-programs/bash/script.sh                  | 19 ++++++++++++
+ Subproject-2-Programming/ahmed-programs/c/main.c   | 31 ++++++++++++++++++++
+ .../ahmed-programs/cpp/main.cpp                    | 34 ++++++++++++++++++++++
+ .../ahmed-programs/java/Main.java                  | 33 +++++++++++++++++++++
+ .../ahmed-programs/python/main.py                  | 18 ++++++++++++
+ Subproject-2-Programming/report-5.1.md             | 21 +++++++++++++
+ 7 files changed, 162 insertions(+)
+
+commit 1712f79b974eb3b5ba057be13e0bce6600f13de8
+Author: Ahmed Hatem <ahmedhatemelsandfawy36@gmail.com>
+Date:   Thu Dec 3 01:07:00 2026 +0200
+
+    Add 4.6 menu-driven script
+
+ Subproject-1-Linux/ahmed-scripts/06_menu_driven.sh | 126 +++++++++++++++++++++
+ 1 file changed, 126 insertions(+)
+
+commit 7c8b82513b4d61812530700d6025d572671bd564
+Author: Ahmed Hatem <ahmedhatemelsandfawy36@gmail.com>
+Date:   Wed Dec 2 22:57:36 2026 +0200
+
+    Add 4.3 permissions and user/group management script
+
+ Subproject-1-Linux/ahmed-scripts/03_permissions_users.sh | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+commit 4c8b5bb9328bd897342f4f786b0dd397b7e1735f
+Author: Ahmed Hatem <ahmedhatemelsandfawy36@gmail.com>
+Date:   Wed Dec 2 22:08:34 2026 +0200
+
+    Remove duplicate 4.2 script (02_search_text_processing.sh)
+
+ .../ahmed-scripts/02_search_text_processing.sh     | 96 ----------------------
+ 1 file changed, 96 deletions(-)
+
+commit 2d7ebd88fd8583c60597254f482966f0ec8ba1b9
+Author: Ahmed Hatem <ahmedhatemelsandfawy36@gmail.com>
+Date:   Wed Dec 2 22:05:49 2026 +0200
+
+    Fix 4.2 script: add missing content
+
+ .../ahmed-scripts/02_searching_text.sh             | 111 +++++++++++++++++++++
+ 1 file changed, 111 insertions(+)
+
+commit 6581beb1590c2e1f1124884840a0698e6ea11f17
+Author: Ahmed Hatem <ahmedhatemelsandfawy36@gmail.com>
+Date:   Wed Dec 2 21:51:18 2026 +0200
+
+    Add 4.2 searching and text processing script (case-insensitive grep)
+
+ Subproject-1-Linux/ahmed-scripts/02_searching_text.sh | 0
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+commit 241c9111d4f2ef5fbb5278239258893b2ea1faae
+Author: Ahmed Hatem <ahmedhatemelsandfawy36@gmail.com>
+Date:   Wed Dec 2 21:10:13 2026 +0200
+
+    Add 4.1 directory and file management script
+
+ .../ahmed-scripts/01_directory_management.sh       | 173 +++++++++++++++------
+ 1 file changed, 125 insertions(+), 48 deletions(-)
+
+commit 66f84f0525c2027a0c843ae2406c12202d20f969
+Author: Ahmed Hatem <ahmedhatemelsandfawy36@gmail.com>
+Date:   Tue Dec 1 17:00:00 2026 +0200
+
+    feat: add automated backup script (4.5)
+
+ Subproject-1-Linux/ahmed-scripts/05_backup.sh | 103 ++++++++++++++++++++++++++
+ 1 file changed, 103 insertions(+)
+
+commit d093e00262128960603ba6c512221fa336cf5c0d
+Author: Ahmed Hatem <ahmedhatemelsandfawy36@gmail.com>
+Date:   Tue Dec 1 16:32:54 2026 +0200
+
+    feat: add system information report script (4.4)
+
+ Subproject-1-Linux/ahmed-scripts/04_system_info.sh | 64 ++++++++++++++++++++++
+ 1 file changed, 64 insertions(+)
+
+commit f4799463ac540fcbc2e903e57467c8d46a4e77ae
+Author: Ahmed Hatem <ahmedhatemelsandfawy36@gmail.com>
+Date:   Tue Dec 1 16:23:05 2026 +0200
+
+    feat: add permissions and user/group management script (4.3)
+
+ .../ahmed-scripts/03_permissions_users.sh          | 124 +++++++++++++++++++++
+ 1 file changed, 124 insertions(+)
+
+commit e151e7814622036257ff35556513b6bf7fa74245
+Merge: 378c94d 4ae3b9d
+Author: ‪Mahmoud  Elaidi‬‏ <elaidimoney@gmail.com>
+Date:   Tue Dec 1 03:30:32 2026 +0200
+
+    Merge pull request #5 from 3aidi/aidi
+    
+    Aidi
+
+commit 4ae3b9dcd91e52290b032ffd22a81fbf8dbb5fef (origin/aidi)
+Author: 3aidi <‫elaidimoney@gmail.com‬>
+Date:   Tue Dec 1 03:27:28 2026 +0200
+
+    docs: format markdown tables in README
+
+ README.md | 44 --------------------------------------------
+ 1 file changed, 44 deletions(-)
+
+commit 6613009e980095198000bb38bd876642cad883c9
+Merge: 90c2a77 1992a75
+Author: 3aidi <‫elaidimoney@gmail.com‬>
+Date:   Tue Dec 1 03:21:09 2026 +0200
+
+    Merge branch 'aidi' of https://github.com/3aidi/operating-systems-project into aidi
+
+commit 1992a75db7b8e635758c7562611aa0b9f07e6972
+Author: 3aidi <224101559@student.ksiu.edu.eg>
+Date:   Tue Dec 1 03:17:46 2026 +0200
+
+    docs: add final report PDF
+
+ Documentation/Final_Report.pdf | Bin 0 -> 104289 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+commit 90c2a7752ab23b26036313d976d25612df50b319
+Author: 3aidi <‫elaidimoney@gmail.com‬>
+Date:   Tue Dec 1 03:13:22 2026 +0200
+
+    Edit and format final  README
+
+ Git-Demonstration/branching.md           |  0
+ Git-Demonstration/conflict-resolution.md |  0
+ README.md                                | 20 +++++++++++++-------
+ 3 files changed, 13 insertions(+), 7 deletions(-)
+
+commit 378c94da494c9c18751dd04fb29b560779f4e267
+Merge: d85724b ff70ba8
+Author: ‪Mahmoud  Elaidi‬‏ <elaidimoney@gmail.com>
+Date:   Tue Dec 1 03:10:54 2026 +0200
+
+    Merge pull request #4 from 3aidi/aidi
+    
+    Aidi
+
+commit ff70ba80561acd09929081d1b2d7df841d5f4e8a
+Author: 3aidi <mahmoud224101559@ksiu.edu.eg>
+Date:   Tue Dec 1 03:05:57 2026 +0200
+
+    docs: add execution evidence screenshots and README evidence section
+
+ Evidence/evidence_01_directory_management.png   | Bin 0 -> 102322 bytes
+ Evidence/evidence_02_search_text_processing.png | Bin 0 -> 79996 bytes
+ Evidence/evidence_03_permissions_user_group.png | Bin 0 -> 190867 bytes
+ Evidence/evidence_04_system_information.png     | Bin 0 -> 99443 bytes
+ Evidence/evidence_05_backup_automation.png      | Bin 0 -> 85048 bytes
+ Evidence/evidence_06_menu_driven.png            | Bin 0 -> 173023 bytes
+ Evidence/evidence_07_python_main_py.png         | Bin 0 -> 18381 bytes
+ Evidence/evidence_08_c_main_c.png               | Bin 0 -> 19362 bytes
+ Evidence/evidence_09_cpp_main_cpp.png           | Bin 0 -> 21880 bytes
+ README.md                                       |  44 ++++++++++++++++++++++++
+ 10 files changed, 44 insertions(+)
+
+commit f3c44dd7281fd6442bcfb914cf419e9287708013
+Author: 3aidi <‫elaidimoney@gmail.com‬>
+Date:   Tue Dec 1 01:53:27 2026 +0200
+
+    Add programming examples in Python, C, C++, Java, and Bash
+
+ Subproject-2-Programming/C/main.c       | 31 ++++++++++++++++++++++++++++++
+ Subproject-2-Programming/Cpp/main.cpp   | 34 +++++++++++++++++++++++++++++++++
+ Subproject-2-Programming/Java/Main.java | 33 ++++++++++++++++++++++++++++++++
+ Subproject-2-Programming/Python/main.py | 18 +++++++++++++++++
+ 4 files changed, 116 insertions(+)
+
+commit 92e5194daea408f0a80c8a29c7bb6321e38af552
+Author: 3aidi <‫elaidimoney@gmail.com‬>
+Date:   Mon Nov 30 22:15:12 2026 +0200
+
+    feat: add menu-driven script for Linux administration tasks
+
+ Subproject-1-Linux/scripts/06_menu_driven.sh | 126 +++++++++++++++++++++++++++
+ 1 file changed, 126 insertions(+)
+
+commit 07063a4c6859bb7bc8472242c43956a54413f96a
+Author: Ahmed Hatem <ahmedhatemelsandfawy36@gmail.com>
+Date:   Mon Nov 30 18:39:23 2026 +0200
+
+    feat: make search script self-contained and save head/tail/uniq output to report
+
+ .../ahmed-scripts/02_search_text_processing.sh     | 30 ++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+
+commit 62bab7cd7105fc0c599ad63da297e207e739e1e0
+Author: Ahmed Hatem <ahmedhatemelsandfawy36@gmail.com>
+Date:   Mon Nov 30 18:13:09 2026 +0200
+
+    feat: add search and text processing script (Ahmed)
+
+ .../ahmed-scripts/02_search_text_processing.sh     | 66 ++++++++++++++++++++++
+ 1 file changed, 66 insertions(+)
+
+commit df0fd644df8c33b337e2eec5b50d5399ac1c2b02
+Author: Ahmed Hatem <ahmedhatemelsandfawy36@gmail.com>
+Date:   Mon Nov 30 15:37:32 2026 +0200
+
+    feat: add exit status checks and skip logic to directory script
+
+ .../ahmed-scripts/01_directory_management.sh       | 42 +++++++++++++++-------
+ 1 file changed, 30 insertions(+), 12 deletions(-)
+
+commit b82df813c224e7f5dc1584dad5ebe81365d84223
+Author: Ahmed Hatem <ahmedhatemelsandfawy36@gmail.com>
+Date:   Mon Nov 30 14:21:05 2026 +0200
+
+    feat: add directory and file management script (Ahmed)
+
+ .../ahmed-scripts/01_directory_management.sh       | 59 ++++++++++++++++++++++
+ 1 file changed, 59 insertions(+)
+
+commit d85724bd547e7ef2b8bc8f1189054faced394143
+Merge: 3846982 97a1654
+Author: ‪Mahmoud  Elaidi‬‏ <elaidimoney@gmail.com>
+Date:   Mon Nov 30 02:06:03 2026 +0200
+
+    Merge pull request #3 from 3aidi/aidi
+    
+    feat: Add permissions, system information, and backup automation scripts
+
+commit 97a165483fe453bac281c33bcd37e0aa34aa40e5
+Author: 3aidi <‫elaidimoney@gmail.com‬>
+Date:   Mon Nov 30 01:42:04 2026 +0200
+
+    feat: Add permissions, system information, and backup automation scripts
+
+ .../scripts/03_permissions_user_group.sh           | 124 +++++++++++++++++++++
+ .../scripts/04_system_information.sh               |  64 +++++++++++
+ Subproject-1-Linux/scripts/05_backup_automation.sh | 103 +++++++++++++++++
+ 3 files changed, 291 insertions(+)
+
+commit 38469828076f97f3f227f7862c1916ecc45a0cfc
+Merge: 4fd3aed 71f4e8a
+Author: ‪Mahmoud  Elaidi‬‏ <elaidimoney@gmail.com>
+Date:   Sun Nov 29 06:40:33 2026 +0200
+
+    Merge pull request #2 from 3aidi/aidi
+    
+    feat: add search and text processing script
+
+commit 71f4e8a86f5c7473ee9f0e67b190c4d1f3d5de02
+Author: 3aidi <‫elaidimoney@gmail.com‬>
+Date:   Sun Nov 29 06:39:13 2026 +0200
+
+    feat: add search and text processing script
+
+ .../scripts/02_search_text_processing.sh           | 117 +++++++++++++++++++++
+ 1 file changed, 117 insertions(+)
+
+commit 4fd3aed78f87372b7168e866173815397412d2af
+Merge: b7b48b3 0c4c064
+Author: ‪Mahmoud  Elaidi‬‏ <elaidimoney@gmail.com>
+Date:   Sun Nov 29 00:52:30 2026 +0200
+
+    Merge pull request #1 from 3aidi/aidi
+    
+    feat: add directory and file management automation script
+
+commit 0c4c0646084ecedac62b91414619a0d7d6c93127
+Author: 3aidi <‫elaidimoney@gmail.com‬>
+Date:   Sun Nov 29 00:50:02 2026 +0200
+
+    feat: add directory and file management automation script
+
+ .../scripts/01_directory_management.sh             | 148 +++++++++++++++++++++
+ 1 file changed, 148 insertions(+)
+
+commit b7b48b378dd4e55155fd7b3a1952742a51d5d349
+Author: 3aidi <‫elaidimoney@gmail.com‬>
+Date:   Sat Nov 28 19:12:19 2026 +0200
+
+    Initialize project structure
+
+ .gitignore                               | 27 +++++++++++++++++++++++++++
+ Documentation/final-report.md            |  0
+ Git-Demonstration/branching.md           |  0
+ Git-Demonstration/conflict-resolution.md |  0
+ 4 files changed, 27 insertions(+)
+
+commit 42768d2b7f31c641e52b2c9ccdc9a8ad8985a3ad
+Author: ‪Mahmoud  Elaidi‬‏ <elaidimoney@gmail.com>
+Date:   Sat Nov 28 17:55:28 2026 +0200
+
+    Add initial README for Operating Systems project
+
+ README.md | 331 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 331 insertions(+)
